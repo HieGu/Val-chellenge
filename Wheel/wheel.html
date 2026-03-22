@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="./style/wheel.css">
+    <title>Колесо Удачи | Valorant Randomizer</title>
+</head>
+<body>
+<div class="app-container">
+    <div class="wheel-selector" id="wheelSelector"></div>
+
+    <div class="info-panel">
+        <div class="wheel-name" id="wheelInfoName">🎡 Колесо Valorant</div>
+        <div class="prize-pool-badge"><span>⚡</span> Вариантов: <span id="totalSegmentsCount">0</span></div>
+    </div>
+
+    <div class="game-zone">
+        <div class="wheel-wrapper">
+            <canvas id="wheelCanvas" width="500" height="500" style="width:100%; max-width:500px; height:auto; aspect-ratio:1/1"></canvas>
+        </div>
+        <div class="win-area">
+            <div class="win-label">🎲 ВЫПАЛО 🎲</div>
+            <div class="win-prize" id="winResultText">Нажми "ИГРАТЬ"</div>
+            <div class="win-animation" id="winEmoji">🎯</div>
+        </div>
+    </div>
+    <button class="play-btn" id="spinButton">🎲 КРУТИТЬ КОЛЕСО 🎲</button>
+
+    <div class="segments-list">
+        <div class="segments-title">
+            <span>📋 ВСЕ ВАРИАНТЫ ВЫПАДЕНИЯ</span>
+            <span>🎲</span>
+        </div>
+        <div id="segmentsContainer" class="segments-grid"></div>
+    </div>
+    <footer>⚡ Крути колесо — выбирай испытание, агента, оружие или способность!</footer>
+</div>
+<script src="./script/wheel.js"></script>
+</body>
+</html>
