@@ -1,0 +1,376 @@
+  * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(135deg, #0a0f1a 0%, #0c1422 50%, #0a0e18 100%);
+            min-height: 100vh;
+            font-family: 'Segoe UI', 'Poppins', 'Roboto', system-ui, -apple-system, sans-serif;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Анимированный фон */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: radial-gradient(circle at 20% 40%, rgba(255, 100, 50, 0.08) 0%, transparent 50%),
+                              radial-gradient(circle at 80% 70%, rgba(255, 180, 50, 0.08) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* Анимированные линии в стиле Valorant */
+        .valorant-lines {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .valorant-lines .line {
+            position: absolute;
+            background: linear-gradient(90deg, transparent, rgba(255, 100, 50, 0.3), transparent);
+            height: 2px;
+            width: 100%;
+            animation: moveLine 8s linear infinite;
+        }
+
+        .valorant-lines .line:nth-child(1) { top: 15%; animation-delay: 0s; }
+        .valorant-lines .line:nth-child(2) { top: 35%; animation-delay: -2s; opacity: 0.5; }
+        .valorant-lines .line:nth-child(3) { top: 55%; animation-delay: -4s; }
+        .valorant-lines .line:nth-child(4) { top: 75%; animation-delay: -6s; opacity: 0.5; }
+        .valorant-lines .line:nth-child(5) { top: 90%; animation-delay: -3s; }
+
+        @keyframes moveLine {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+
+        /* Контейнер */
+        .container {
+            position: relative;
+            z-index: 10;
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 40px 24px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Хедер */
+        .hero {
+            text-align: center;
+            margin-bottom: 60px;
+            animation: fadeInDown 0.8s ease;
+        }
+
+        .logo {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            background: linear-gradient(135deg, #ff6b35, #ffa54d);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            font-size: 3rem;
+            font-weight: 800;
+            margin-bottom: 20px;
+            letter-spacing: 2px;
+        }
+
+        .logo span {
+            font-size: 3rem;
+            background: none;
+            -webkit-background-clip: unset;
+            background-clip: unset;
+            color: #ff8c42;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #ff6b35, #ffd966, #ffa54d);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 16px;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: #b8c7e7;
+            max-width: 600px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+
+        /* Статистика */
+        .stats {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin-top: 30px;
+            flex-wrap: wrap;
+        }
+
+        .stat-card {
+            background: rgba(30, 40, 55, 0.6);
+            backdrop-filter: blur(10px);
+            border-radius: 30px;
+            padding: 12px 28px;
+            border: 1px solid rgba(255, 140, 66, 0.3);
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2rem;
+            font-weight: 800;
+            color: #ff8c42;
+        }
+
+        .stat-label {
+            font-size: 0.85rem;
+            color: #9aaec9;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Сетка колес */
+        .wheels-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+
+        .wheel-card-main {
+            background: linear-gradient(145deg, rgba(25, 35, 50, 0.9), rgba(15, 22, 35, 0.95));
+            backdrop-filter: blur(12px);
+            border-radius: 48px;
+            padding: 28px 24px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+            border: 1px solid rgba(255, 140, 66, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .wheel-card-main::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 140, 66, 0.2), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .wheel-card-main:hover::before {
+            left: 100%;
+        }
+
+        .wheel-card-main:hover {
+            transform: translateY(-8px);
+            border-color: #ff8c42;
+            box-shadow: 0 20px 40px rgba(255, 100, 50, 0.3);
+        }
+
+        .wheel-icon {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            display: inline-block;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .wheel-card-main h3 {
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: #ffd966;
+            margin-bottom: 12px;
+        }
+
+        .wheel-card-main p {
+            color: #b8c7e7;
+            font-size: 0.9rem;
+            margin-bottom: 20px;
+            line-height: 1.5;
+        }
+
+        .badge-list {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 8px;
+            margin-bottom: 20px;
+        }
+
+        .badge {
+            background: rgba(255, 140, 66, 0.2);
+            border-radius: 30px;
+            padding: 4px 12px;
+            font-size: 0.75rem;
+            color: #ffaa66;
+            border: 1px solid rgba(255, 140, 66, 0.4);
+        }
+
+        .enter-btn {
+            background: linear-gradient(135deg, #ff6b35, #ff8c42);
+            border: none;
+            padding: 12px 32px;
+            border-radius: 40px;
+            font-size: 1rem;
+            font-weight: 700;
+            color: #1a1f2c;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            width: 100%;
+            font-family: inherit;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .enter-btn:hover {
+            transform: scale(1.02);
+            box-shadow: 0 5px 20px rgba(255, 100, 50, 0.5);
+        }
+
+        /* Бонус-секция */
+        .bonus-section {
+            background: linear-gradient(135deg, rgba(255, 107, 53, 0.15), rgba(255, 164, 77, 0.1));
+            border-radius: 40px;
+            padding: 30px;
+            text-align: center;
+            border: 1px solid rgba(255, 140, 66, 0.4);
+            margin-top: 20px;
+        }
+
+        .bonus-section h3 {
+            font-size: 1.5rem;
+            color: #ffd966;
+            margin-bottom: 15px;
+        }
+
+        .bonus-section p {
+            color: #b8c7e7;
+            margin-bottom: 20px;
+        }
+
+        .feature-list {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        .feature {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(0, 0, 0, 0.4);
+            padding: 8px 20px;
+            border-radius: 40px;
+            font-size: 0.9rem;
+            color: #ffaa66;
+        }
+
+        /* Футер */
+        footer {
+            margin-top: 50px;
+            text-align: center;
+            padding: 20px;
+            color: #6a7c9e;
+            font-size: 0.8rem;
+            border-top: 1px solid rgba(255, 140, 66, 0.2);
+        }
+
+        /* Анимации */
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .wheel-card-main {
+            animation: fadeInUp 0.6s ease forwards;
+            opacity: 0;
+        }
+
+        .wheel-card-main:nth-child(1) { animation-delay: 0.1s; }
+        .wheel-card-main:nth-child(2) { animation-delay: 0.2s; }
+        .wheel-card-main:nth-child(3) { animation-delay: 0.3s; }
+        .wheel-card-main:nth-child(4) { animation-delay: 0.4s; }
+        .wheel-card-main:nth-child(5) { animation-delay: 0.5s; }
+
+        /* Адаптив */
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px 16px;
+            }
+            .hero h1 {
+                font-size: 2rem;
+            }
+            .logo {
+                font-size: 2rem;
+            }
+            .logo span {
+                font-size: 2rem;
+            }
+            .hero p {
+                font-size: 1rem;
+            }
+            .stats {
+                gap: 15px;
+            }
+            .stat-card {
+                padding: 8px 18px;
+            }
+            .wheel-card-main h3 {
+                font-size: 1.3rem;
+            }
+        }
+
+        /* Кнопка перехода на главную (в колесе будет) */
+        .back-home {
+            display: inline-block;
+            margin-top: 20px;
+            color: #ffaa66;
+            text-decoration: none;
+            font-size: 0.9rem;
+        }

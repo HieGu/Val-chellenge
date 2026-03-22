@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Главная</title>
+    <link rel="stylesheet" href="./style/main.css">
+
+</head>
+<body>
+    <div class="valorant-lines">
+        <div class="line"></div>
+        <div class="line"></div>
+        <div class="line"></div>
+        <div class="line"></div>
+        <div class="line"></div>
+    </div>
+
+    <div class="container">
+        <div class="hero">
+            <div class="logo">
+                <span></span> VALORANT <span>RANDOMIZER</span>
+            </div>
+            <h1>КОЛЕСО УДАЧИ</h1>
+            <p>Выбирай испытание, агента, оружие или способность — пусть фортуна решит за тебя!</p>
+            <div class="stats">
+                <div class="stat-card">
+                    <div class="stat-number">5</div>
+                    <div class="stat-label">УНИКАЛЬНЫХ КОЛЕС</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">73+</div>
+                    <div class="stat-label">ИСПЫТАНИЙ</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">28</div>
+                    <div class="stat-label">АГЕНТОВ</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">19</div>
+                    <div class="stat-label">ВИДОВ ОРУЖИЯ</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="wheels-grid">
+            <!-- Карточка 1: Челленджи -->
+            <div class="wheel-card-main" data-wheel="challenges">
+                <div class="wheel-icon">🎯</div>
+                <h3>ЧЕЛЛЕНДЖИ</h3>
+                <p>73+ уникальных испытания для разнообразия игрового процесса</p>
+                <div class="badge-list">
+                    <span class="badge">Random Agent</span>
+                    <span class="badge">Только умениями</span>
+                    <span class="badge">Без способностей</span>
+                </div>
+                <button class="enter-btn" data-wheel="challenges">КРУТИТЬ →</button>
+            </div>
+
+            <!-- Карточка 2: Агенты -->
+            <div class="wheel-card-main" data-wheel="agents">
+                <div class="wheel-icon">🎭</div>
+                <h3>АГЕНТЫ</h3>
+                <p>28 агентов Valorant — от Jett до Astra, выбирай случайного</p>
+                <div class="badge-list">
+                    <span class="badge">Jett</span>
+                    <span class="badge">Reyna</span>
+                    <span class="badge">Sage</span>
+                    <span class="badge">Phoenix</span>
+                </div>
+                <button class="enter-btn" data-wheel="agents">КРУТИТЬ →</button>
+            </div>
+
+            <!-- Карточка 3: Пистолеты -->
+            <div class="wheel-card-main" data-wheel="pistols">
+                <div class="wheel-icon">🔫</div>
+                <h3>ПИСТОЛЕТЫ</h3>
+                <p>Classic, Sheriff, Ghost, Frenzy, Shorty — выбери идеальный пистолет</p>
+                <div class="badge-list">
+                    <span class="badge">Sheriff</span>
+                    <span class="badge">Ghost</span>
+                    <span class="badge">Classic</span>
+                </div>
+                <button class="enter-btn" data-wheel="pistols">КРУТИТЬ →</button>
+            </div>
+
+            <!-- Карточка 4: Всё оружие -->
+            <div class="wheel-card-main" data-wheel="allweapons">
+                <div class="wheel-icon">⚡</div>
+                <h3>ВСЁ ОРУЖИЕ</h3>
+                <p>19 видов: от Vandal до Operator, от Judge до Odin</p>
+                <div class="badge-list">
+                    <span class="badge">Vandal</span>
+                    <span class="badge">Phantom</span>
+                    <span class="badge">Operator</span>
+                    <span class="badge">Odin</span>
+                </div>
+                <button class="enter-btn" data-wheel="allweapons">КРУТИТЬ →</button>
+            </div>
+
+            <!-- Карточка 5: Способности -->
+            <div class="wheel-card-main" data-wheel="abilities">
+                <div class="wheel-icon">⚡</div>
+                <h3>СПОСОБНОСТИ</h3>
+                <p>C, Q, E, X — какое умение использовать в этом раунде?</p>
+                <div class="badge-list">
+                    <span class="badge">C</span>
+                    <span class="badge">Q</span>
+                    <span class="badge">E</span>
+                    <span class="badge">X (Ультимейт)</span>
+                </div>
+                <button class="enter-btn" data-wheel="abilities">КРУТИТЬ →</button>
+            </div>
+        </div>
+
+        <div class="bonus-section">
+            <h3>КАК ЭТО РАБОТАЕТ?</h3>
+            <p>Выбери нужное колесо, нажми "Крутить" и получи случайный результат. Идеально для челленджей, рандомных пиков или просто развлечения!</p>
+            <div class="feature-list">
+                <div class="feature">🎯 5 уникальных колес</div>
+                <div class="feature">🔄 Плавная анимация вращения</div>
+                <div class="feature">📋 Список всех вариантов выпадения</div>
+                <div class="feature">🏆 Джекпот-секторы</div>
+                <div class="feature">🎨 Стильный дизайн в духе Valorant</div>
+            </div>
+        </div>
+
+        <footer>
+            <p>Valorant Randomizer — неофициальный инструмент для фанатов игры. Все права на игру принадлежат Riot Games.</p>
+            <p> Крути колесо, принимай вызовы и становись лучше! </p>
+        </footer>
+    </div>
+    <script src="./script/main.js"></script>
+</body>
+</html>
